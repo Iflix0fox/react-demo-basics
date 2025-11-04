@@ -18,8 +18,22 @@ function App() {
         name: "John",
         title: "Developer",
         age: 66,
+        salary: 100000,
       },
     ]);
+  };
+
+  const toggleFavourite = (id) => {
+    const updatedEmployees = employees.map((employee) => {
+      if (employee.id && employee.isFavourite === undefined) {
+        return { ...employee, isFavourite: false };
+      } else if (employee.id === id) {
+        return { ...employee, isFavourite: !employee.isFavourite };
+      } else {
+        return employee;
+      }
+    });
+    setEmployees(updatedEmployees);
   };
 
   return (
@@ -30,9 +44,8 @@ function App() {
         {employees.map((employee) => (
           <Card
             key={employee.id}
-            name={employee.name}
-            title={employee.title}
-            age={employee.age}
+            {...employee}
+            toggleFavourite={toggleFavourite}
           />
         ))}
         <Counter count={count} setCount={setCount} />
