@@ -5,20 +5,34 @@ import Counter from "./components/Counter";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import data from "./data";
+import Form from "./components/CardForm";
 
 function App() {
   const [count, setCount] = useState(0);
   const [employees, setEmployees] = useState(data);
+  const [formData, setFormData] = useState({
+    title: "",
+    name: "",
+    age: "",
+    salary: "",
+    phone: "",
+    email: "",
+    animal: "",
+  });
 
   const handleClick = () => {
     setEmployees([
       ...employees, // make a copy of the existing array
       {
         id: employees.length + 1,
-        name: "John",
-        title: "Developer",
-        age: 66,
-        salary: 100000,
+        name: formData.name,
+        title: formData.title,
+        age: formData.age,
+        salary: formData.salary,
+        phone: formData.phone,
+        email: formData.email,
+        animal: formData.animal,
+        isFavourite: false,
       },
     ]);
   };
@@ -49,6 +63,11 @@ function App() {
           />
         ))}
         <Counter count={count} setCount={setCount} />
+        <Form
+          formData={formData}
+          setFormData={setFormData}
+          handleClick={handleClick}
+        />
       </main>
       <Footer count={count} setCount={setCount} />
     </div>
