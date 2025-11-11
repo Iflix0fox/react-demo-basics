@@ -11,10 +11,12 @@ const Card = ({
   isFavourite,
   toggleFavourite,
   id,
+  handleDelete,
 }) => {
   return (
     <div className={styles.card}>
       <button onClick={() => toggleFavourite(id)}>Toggle Favourite</button>
+      <button onClick={() => handleDelete(id)}>Delete</button>
       <div className={styles.name}>{name}</div>
       <div className={styles.title}>Title: {title}</div>
       <div className={styles.age}>Age: {age}</div>

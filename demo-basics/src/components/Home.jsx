@@ -26,10 +26,16 @@ function Home() {
     });
   }, []);
 
+  const handleDelete = (id) => {
+    axios.delete(`http://localhost:3001/employees/${id}`).then(() => {
+      setEmployees(employees.filter((employee) => employee.id !== id));
+    });
+  };
+
   const handleClick = () => {
     axios
       .post("http://localhost:3001/employees", {
-        id: employees.length + 1,
+        id: String(employees.length + 1),
         name: formData.name,
         title: formData.title,
         age: formData.age,
@@ -67,6 +73,7 @@ function Home() {
             key={employee.id}
             {...employee}
             toggleFavourite={toggleFavourite}
+            handleDelete={handleDelete}
           />
         ))}
         <Counter count={count} setCount={setCount} />

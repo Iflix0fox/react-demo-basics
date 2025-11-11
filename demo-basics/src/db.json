@@ -19,17 +19,6 @@
       "name": "Karin",
       "title": "Designer",
       "age": 45
-    },
-    {
-      "id": 4,
-      "name": "rtrg",
-      "title": "rgreg",
-      "age": "345",
-      "salary": "63456",
-      "phone": "4356546",
-      "email": "saygsa@gmail.com",
-      "animal": "cat",
-      "isFavourite": false
     }
   ],
   "somethingElse": [
