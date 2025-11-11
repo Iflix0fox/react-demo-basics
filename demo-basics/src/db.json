@@ -1,0 +1,42 @@
+{
+  "employees": [
+    {
+      "id": "1",
+      "name": "Maria",
+      "title": "CEO",
+      "age": 29,
+      "isFavourite": true
+    },
+    {
+      "id": "2",
+      "name": "Kati",
+      "title": "Developer",
+      "age": 25,
+      "isFavourite": false
+    },
+    {
+      "id": "3",
+      "name": "Karin",
+      "title": "Designer",
+      "age": 45
+    },
+    {
+      "id": 4,
+      "name": "rtrg",
+      "title": "rgreg",
+      "age": "345",
+      "salary": "63456",
+      "phone": "4356546",
+      "email": "saygsa@gmail.com",
+      "animal": "cat",
+      "isFavourite": false
+    }
+  ],
+  "somethingElse": [
+    {
+      "id": "1",
+      "name": "john",
+      "age": 30
+    }
+  ]
+}
