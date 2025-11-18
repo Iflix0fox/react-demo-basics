@@ -20,10 +20,20 @@ function Home() {
     animal: "",
   });
 
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
-    axios.get("http://localhost:3001/employees").then((response) => {
-      setEmployees(response.data);
-    });
+    axios
+      .get("http://localhost:3001/employees")
+      .then((response) => {
+        setEmployees(response.data);
+      })
+      .catch((error) => {
+        console.log(error, "error");
+      })
+      .finally(() => {
+        setLoading(false);
+      });
   }, []);
 
   const handleDelete = (id) => {
@@ -63,9 +73,12 @@ function Home() {
     setEmployees(updatedEmployees);
   };
 
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
   return (
     <div className="app">
-      <Header />
       <main className="main-content">
         <button onClick={handleClick}>Add Employee</button>
         {employees.map((employee) => (
@@ -83,7 +96,6 @@ function Home() {
           handleClick={handleClick}
         />
       </main>
-      <Footer count={count} setCount={setCount} />
     </div>
   );
 }
