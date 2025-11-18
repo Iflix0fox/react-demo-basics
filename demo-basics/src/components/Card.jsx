@@ -1,4 +1,5 @@
 import styles from "./Card.module.css";
+import { useNavigate } from "react-router";
 
 const Card = ({
   name,
@@ -13,6 +14,8 @@ const Card = ({
   id,
   handleDelete,
 }) => {
+  const navigate = useNavigate();
+
   return (
     <div className={styles.card}>
       <button onClick={() => toggleFavourite(id)}>Toggle Favourite</button>
@@ -25,6 +28,9 @@ const Card = ({
       <div className={styles.email}>Email: {email}</div>
       <div className={styles.animal}>Animal: {animal}</div>
       <div className={styles.favourite}>{isFavourite && <span>❤️</span>}</div>
+      <button onClick={() => navigate(`/employees/${id}`)}>
+        view employee
+      </button>
     </div>
   );
 };

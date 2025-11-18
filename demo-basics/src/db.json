@@ -19,6 +19,39 @@
       "name": "Karin",
       "title": "Designer",
       "age": 45
+    },
+    {
+      "name": "Armand Rich",
+      "title": "CEO",
+      "age": "Amet ipsum doloribu",
+      "id": "4"
+    },
+    {
+      "id": "5",
+      "name": "Halee Prince",
+      "title": "Ab velit quis amet",
+      "age": "Id sed ex aliquid qu",
+      "salary": "Quidem consequatur ",
+      "phone": "+1 (865) 365-9739",
+      "email": "sililek@mailinator.com",
+      "animal": "Corrupti temporibus",
+      "isFavourite": false
+    },
+    {
+      "id": "bfcc",
+      "name": "Savannah Nash",
+      "title": "Unde laborum Vel in",
+      "salary": "Praesentium dolor ni",
+      "phone": "+1 (306) 708-2469",
+      "email": "kyvos@mailinator.com",
+      "animal": "Autem magni autem si",
+      "startDate": "12-Apr-2008",
+      "location": "In atque tempore si",
+      "department": "Quaerat ut tempora m",
+      "skills": [
+        "Sit ut facere rerum"
+      ],
+      "isFavourite": false
     }
   ],
   "somethingElse": [

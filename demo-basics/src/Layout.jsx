@@ -4,9 +4,11 @@ import { Outlet } from "react-router";
 
 const Layout = () => {
   return (
-    <div>
+    <div style={{ display: "flex", flexDirection: "column", height: "100vh" }}>
       <Header />
-      <Outlet />
+      <div style={{ flexGrow: 1 }}>
+        <Outlet />
+      </div>
       <Footer />
     </div>
   );

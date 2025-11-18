@@ -5,6 +5,7 @@ import About from "./components/About";
 import Layout from "./Layout";
 import Error from "./components/ErorrPage";
 import Todos from "./components/Todos";
+import SingleEmployee from "./components/SinlgeEmployee";
 
 // function App() {
 //   return (
@@ -26,6 +27,10 @@ const router = createBrowserRouter([
         path: "/",
         index: true,
         element: <Home />,
+      },
+      {
+        path: "employees/:id",
+        element: <SingleEmployee />,
       },
       {
         path: "/about",
