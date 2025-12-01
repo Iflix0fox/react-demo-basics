@@ -17,7 +17,7 @@ const SingleEmployee = () => {
     age: employee?.age || "",
   });
 
-  const url = `http://localhost:3001/employees/${id}`;
+  const url = `https://react-demo-basics.onrender.com/employees/${id}`;
 
   const { data, loading, error } = useAxios(url);
 
@@ -34,7 +34,7 @@ const SingleEmployee = () => {
 
   const handleSave = () => {
     axios
-      .put(`http://localhost:3001/employees/${id}`, formData)
+      .put(`https://react-demo-basics.onrender.com/employees/${id}`, formData)
       .then((response) => {
         setEmployee(response.data);
         setIsEditing(false);

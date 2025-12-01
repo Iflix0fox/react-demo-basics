@@ -1,6 +1,10 @@
 import styles from "./Card.module.css";
 import { useNavigate } from "react-router";
 import PropTypes from "prop-types";
+import Button from "@mui/material/Button";
+import DeleteIcon from "@mui/icons-material/Delete";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import FavoriteIcon from "@mui/icons-material/Favorite";
 
 // Card component to display employee details
 const Card = ({
@@ -20,8 +24,27 @@ const Card = ({
 
   return (
     <div className={styles.card}>
-      <button onClick={() => toggleFavourite(id)}>Toggle Favourite</button>
-      <button onClick={() => handleDelete(id)}>Delete</button>
+      {/* <button onClick={() => toggleFavourite(id)}>Toggle Favourite</button> */}
+      <Button
+        onClick={() => toggleFavourite(id)}
+        variant="contained"
+        color="yellow"
+        sx={{ padding: "0.5px" }}
+        startIcon={<FavoriteIcon />}
+      >
+        Toggle Favourite{" "}
+      </Button>
+
+      {/* <button onClick={() => handleDelete(id)}>Delete</button> */}
+      <Button
+        onClick={() => handleDelete(id)}
+        variant="contained"
+        color="secondary"
+        sx={{ padding: "0.5px" }}
+        startIcon={<DeleteIcon />}
+      >
+        Delete
+      </Button>
       <div className={styles.name}>{name}</div>
       <div className={styles.title}>Title: {title}</div>
       <div className={styles.age}>Age: {age}</div>
@@ -30,9 +53,18 @@ const Card = ({
       <div className={styles.email}>Email: {email}</div>
       <div className={styles.animal}>Animal: {animal}</div>
       <div className={styles.favourite}>{isFavourite && <span>❤️</span>}</div>
-      <button onClick={() => navigate(`/employees/${id}`)}>
+      {/* <button onClick={() => navigate(`/employees/${id}`)}>
         view employee
-      </button>
+      </button> */}
+      <Button
+        onClick={() => navigate(`/employees/${id}`)}
+        variant="contained"
+        color="green"
+        sx={{ padding: "0.5px" }}
+        startIcon={<VisibilityIcon />}
+      >
+        view employee
+      </Button>
     </div>
   );
 };
