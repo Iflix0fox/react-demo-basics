@@ -1,5 +1,11 @@
-function Footer() {
-  return <h2>copyright</h2>;
-}
+import styles from "./Footer.module.css";
+
+const Footer = () => {
+  return (
+    <footer className={styles.footer}>
+      <p>© 2025 WP25K</p>
+    </footer>
+  );
+};
 
 export default Footer;
